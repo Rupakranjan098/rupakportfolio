@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+    --color-gold: #B8965A;
+    --color-gold-dark: #9A7B45;
+    --color-ink: #1A1A1A;
+    --color-canvas: #FAF8F3;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background-color: #FAF8F3;
+        color: #1A1A1A;
+    }
+
+    .dark body {
+        background-color: #111110;
+        color: #FAF8F3;
+    }
+
+    :focus-visible {
+        outline: 3px solid #B8965A;
+        outline-offset: 3px;
+    }
+}
+
+/* Smooth device frame morphing between Web (MacBook) and App (iPhone) */
+.device-frame {
+    transition: border-radius 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    .device-frame,
+    * {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
