@@ -84,7 +84,7 @@ class ProjectController extends Controller
             'short_description' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'tech_stack' => ['nullable', 'string', 'max:500'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
             'live_url' => ['nullable', 'url', 'max:255'],
             'github_url' => ['nullable', 'url', 'max:255'],
             'is_featured' => ['nullable', 'boolean'],

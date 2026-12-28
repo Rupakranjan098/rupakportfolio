@@ -94,6 +94,16 @@
                 </div>
             @endif
 
+            @if($errors->any())
+                <div class="mb-6 p-4 rounded-2xl bg-red-500/15 border border-red-500/35 text-red-400 text-sm font-bold">
+                    <ul class="list-disc list-inside space-y-1">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                </div>
+            @endif
+
             @yield('content')
         </main>
     </div>
