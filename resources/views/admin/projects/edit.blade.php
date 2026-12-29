@@ -49,13 +49,7 @@
             <input type="url" name="github_url" value="{{ old('github_url', $project->github_url) }}" class="w-full px-4 py-2.5 rounded-xl bg-[#FAF8F3] dark:bg-[#111110] border border-[#1A1A1A]/15 dark:border-white/15 text-sm">
         </div>
     </div>
-    <div>
-        <label class="block text-sm font-bold mb-1.5">Project Image</label>
-        @if($project->image)
-            <img src="{{ asset('storage/' . $project->image) }}" alt="{{ $project->title }}" class="h-24 rounded-lg mb-2 object-cover">
-        @endif
-        <input type="file" name="image" accept="image/*" class="text-sm">
-    </div>
+    @include('admin.projects._image_adjuster', ['currentImage' => $project->image])
     <label class="flex items-center gap-2 text-sm font-bold">
         <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $project->is_featured))>
         <span>Featured on Home</span>
