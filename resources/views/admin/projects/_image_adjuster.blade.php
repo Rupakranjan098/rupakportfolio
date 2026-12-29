@@ -88,10 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         canvas.toBlob((blob) => {
             const dt = new DataTransfer();
-            dt.items.add(new File([blob], 'adjusted-project.png', { type: 'image/png' }));
+            dt.items.add(new File([blob], 'adjusted-project.jpg', { type: 'image/jpeg' }));
             input.files = dt.files;
             statusEl.classList.remove('hidden');
-        }, 'image/png', 0.92);
+        }, 'image/jpeg', 0.88);
     });
 });
 </script>
