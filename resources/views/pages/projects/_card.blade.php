@@ -11,7 +11,7 @@
 
         <div class="mb-5 rounded-2xl overflow-hidden border border-[#1A1A1A]/10 dark:border-white/10 bg-[#111110]">
             @if($project->image)
-                <img src="{{ asset('storage/' . $project->image) }}" alt="{{ $project->title }}" loading="lazy" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-300">
+                <img src="{{ asset('storage/' . $project->image) }}" alt="{{ $project->title }}" loading="lazy" class="w-full aspect-video object-cover group-hover:scale-105 transition-transform duration-300">
             @else
                 <div class="h-44 p-4 flex flex-col justify-between bg-gradient-to-br from-[#1A1917] via-[#24211C] to-[#9A7B45]/30 text-white">
                     <div class="flex items-center gap-1.5">
