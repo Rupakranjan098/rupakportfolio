@@ -12,7 +12,7 @@
         <div class="grid sm:grid-cols-3 gap-3 text-xs font-bold">
             <label class="block">
                 Zoom: <span id="zoom-val">1.0x</span>
-                <input id="adj-zoom" type="range" min="1" max="2.5" step="0.05" value="1" class="w-full mt-1 accent-[#B8965A]">
+                <input id="adj-zoom" type="range" min="0.4" max="2.5" step="0.05" value="1" class="w-full mt-1 accent-[#B8965A]">
             </label>
             <label class="block">
                 Horizontal (X)
