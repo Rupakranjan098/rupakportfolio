@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController as AdminAuthController;
+use App\Http\Controllers\Admin\CategoryController as AdminCategoryController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\Admin\ProjectController as AdminProjectController;
@@ -50,6 +51,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/logout', [AdminAuthController::class, 'logout'])->name('logout');
 
         Route::resource('projects', AdminProjectController::class)->except(['show']);
+        Route::resource('categories', AdminCategoryController::class)->except(['show']);
         Route::resource('services', AdminServiceController::class)->except(['show']);
         Route::resource('skills', AdminSkillController::class)->except(['show']);
         Route::resource('reviews', AdminReviewController::class)->except(['show']);

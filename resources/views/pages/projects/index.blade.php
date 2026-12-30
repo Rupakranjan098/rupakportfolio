@@ -25,28 +25,15 @@
         </div>
     </div>
 
-    @php
-        $specialSlugs = ['saas', 'ai-automation', 'frontend', 'backend', '3d-web', 'software-application'];
-        $sections = [
-            'Web' => $projects->where('type', 'web')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
-            'App' => $projects->where('type', 'app')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
-            'SaaS' => $projects->filter(fn ($p) => $p->category?->slug === 'saas'),
-            'AI Automation' => $projects->filter(fn ($p) => $p->category?->slug === 'ai-automation'),
-            'Frontend' => $projects->filter(fn ($p) => $p->category?->slug === 'frontend'),
-            'Backend' => $projects->filter(fn ($p) => $p->category?->slug === 'backend'),
-            '3D Web' => $projects->filter(fn ($p) => $p->category?->slug === '3d-web'),
-            'Software/Application' => $projects->filter(fn ($p) => $p->category?->slug === 'software-application'),
-        ];
-    @endphp
-
     @if($projects->isEmpty())
         <p class="text-[#1A1A1A]/70 dark:text-white/70">No projects found in this category.</p>
     @else
-        @foreach($sections as $sectionTitle => $sectionItems)
+        @foreach($categories as $category)
+            @php $sectionItems = $projects->where('category_id', $category->id); @endphp
             @if($sectionItems->isNotEmpty())
                 <div class="mb-12">
                     <div class="flex items-center gap-3 mb-6">
-                        <h2 class="text-2xl font-extrabold tracking-tight">{{ $sectionTitle }}</h2>
+                        <h2 class="text-2xl font-extrabold tracking-tight">{{ $category->name }}</h2>
                         <span class="px-2.5 py-0.5 rounded-full bg-[#B8965A]/15 text-[#B8965A] text-xs font-extrabold">{{ $sectionItems->count() }}</span>
                     </div>
                     <div class="grid md:grid-cols-2 gap-6">
