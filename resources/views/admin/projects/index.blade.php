@@ -24,6 +24,7 @@
         'Frontend' => $frontendProjects,
         'Backend' => $backendProjects,
         '3D Web' => $projects->filter(fn ($p) => $p->category?->slug === '3d-web'),
+        'Software/Application' => $projects->filter(fn ($p) => $p->category?->slug === 'software-application'),
     ];
 @endphp
 
@@ -56,6 +57,7 @@
         'Frontend' => ['type' => 'web', 'category' => 'frontend'],
         'Backend' => ['type' => 'web', 'category' => 'backend'],
         '3D Web' => ['type' => 'web', 'category' => '3d-web'],
+        'Software/Application' => ['type' => 'web', 'category' => 'software-application'],
     ];
 @endphp
 

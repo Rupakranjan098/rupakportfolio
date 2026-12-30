@@ -16,6 +16,7 @@ class CategorySeeder extends Seeder
             ['name' => 'Frontend', 'slug' => 'frontend', 'type' => 'web', 'sort_order' => 4],
             ['name' => 'Backend', 'slug' => 'backend', 'type' => 'web', 'sort_order' => 5],
             ['name' => '3D Web', 'slug' => '3d-web', 'type' => 'web', 'sort_order' => 6],
+            ['name' => 'Software/Application', 'slug' => 'software-application', 'type' => 'web', 'sort_order' => 7],
         ];
 
         foreach ($categories as $category) {

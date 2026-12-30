@@ -26,7 +26,7 @@
     </div>
 
     @php
-        $specialSlugs = ['saas', 'ai-automation', 'frontend', 'backend', '3d-web'];
+        $specialSlugs = ['saas', 'ai-automation', 'frontend', 'backend', '3d-web', 'software-application'];
         $sections = [
             'Web' => $projects->where('type', 'web')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
             'App' => $projects->where('type', 'app')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
@@ -35,6 +35,7 @@
             'Frontend' => $projects->filter(fn ($p) => $p->category?->slug === 'frontend'),
             'Backend' => $projects->filter(fn ($p) => $p->category?->slug === 'backend'),
             '3D Web' => $projects->filter(fn ($p) => $p->category?->slug === '3d-web'),
+            'Software/Application' => $projects->filter(fn ($p) => $p->category?->slug === 'software-application'),
         ];
     @endphp
 
