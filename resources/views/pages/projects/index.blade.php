@@ -26,7 +26,6 @@
     </div>
 
     @php
-        $latestList = $projects->where('id', '>', 11)->sortByDesc('created_at');
         $specialSlugs = ['saas', 'ai-automation', 'frontend', 'backend', '3d-web'];
         $sections = [
             'Web' => $projects->where('type', 'web')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
@@ -42,20 +41,6 @@
     @if($projects->isEmpty())
         <p class="text-[#1A1A1A]/70 dark:text-white/70">No projects found in this category.</p>
     @else
-        @if($latestList->isNotEmpty() && !request('category'))
-            <div class="mb-12">
-                <div class="flex items-center gap-3 mb-6">
-                    <h2 class="text-2xl font-extrabold tracking-tight">My Latest Work</h2>
-                    <span class="px-2.5 py-0.5 rounded-full bg-[#B8965A] text-[#1A1A1A] text-xs font-extrabold">New</span>
-                </div>
-                <div class="grid md:grid-cols-2 gap-6">
-                    @foreach($latestList as $project)
-                        @include('pages.projects._card', ['project' => $project])
-                    @endforeach
-                </div>
-            </div>
-        @endif
-
         @foreach($sections as $sectionTitle => $sectionItems)
             @if($sectionItems->isNotEmpty())
                 <div class="mb-12">
