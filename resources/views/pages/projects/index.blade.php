@@ -27,9 +27,10 @@
 
     @php
         $latestList = $projects->where('id', '>', 11)->sortByDesc('created_at');
+        $specialSlugs = ['saas', 'ai-automation', 'frontend', 'backend', '3d-web'];
         $sections = [
-            'Web' => $projects->where('type', 'web'),
-            'App' => $projects->where('type', 'app'),
+            'Web' => $projects->where('type', 'web')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
+            'App' => $projects->where('type', 'app')->reject(fn ($p) => in_array($p->category?->slug, $specialSlugs, true)),
             'SaaS' => $projects->filter(fn ($p) => $p->category?->slug === 'saas'),
             'AI Automation' => $projects->filter(fn ($p) => $p->category?->slug === 'ai-automation'),
             'Frontend' => $projects->filter(fn ($p) => $p->category?->slug === 'frontend'),
