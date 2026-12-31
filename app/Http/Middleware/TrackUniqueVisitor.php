@@ -21,17 +21,23 @@ class TrackUniqueVisitor
                 ->exists();
 
             if (! $exists) {
-                $location = $this->resolveLocation($ip);
+                $path = '/' . ltrim($request->path(), '/');
+                $ua = substr((string) $request->userAgent(), 0, 255);
 
-                Visitor::create([
-                    'ip_address' => $ip,
-                    'country' => $location['country'],
-                    'region' => $location['region'],
-                    'city' => $location['city'],
-                    'path' => '/' . ltrim($request->path(), '/'),
-                    'user_agent' => substr((string) $request->userAgent(), 0, 255),
-                    'visit_date' => $today,
-                ]);
+                app()->terminating(function () use ($ip, $today, $path, $ua) {
+                    $location = $this->resolveLocation($ip);
+
+                    Visitor::firstOrCreate(
+                        ['ip_address' => $ip, 'visit_date' => $today],
+                        [
+                            'country' => $location['country'],
+                            'region' => $location['region'],
+                            'city' => $location['city'],
+                            'path' => $path,
+                            'user_agent' => $ua,
+                        ]
+                    );
+                });
             }
         }
 
