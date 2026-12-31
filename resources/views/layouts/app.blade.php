@@ -102,13 +102,31 @@
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden mt-2 rounded-2xl border border-[#1A1A1A]/10 dark:border-[#B8965A]/30 px-4 py-4 space-y-2 bg-[#FAF8F3]/95 dark:bg-[#141311]/95 backdrop-blur-xl shadow-2xl">
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('home') ? 'bg-[#B8965A] text-white' : '' }}">Home</a>
-            <a href="{{ route('home') }}#about" class="block px-3 py-2 rounded-xl font-semibold">About</a>
-            <a href="{{ route('projects.index') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('projects.*') ? 'bg-[#B8965A] text-white' : '' }}">My Work</a>
-            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('services') ? 'bg-[#B8965A] text-white' : '' }}">Services</a>
-            <a href="{{ route('skills') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('skills') ? 'bg-[#B8965A] text-white' : '' }}">Skills</a>
-            <a href="{{ route('contact.index') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('contact.*') ? 'bg-[#B8965A] text-white' : '' }}">Contact</a>
+        <div id="mobile-menu" class="hidden mt-2.5 rounded-3xl border border-[#1A1A1A]/15 dark:border-[#B8965A]/35 p-3 space-y-1 bg-[#FAF8F3]/95 dark:bg-[#141311]/95 backdrop-blur-xl shadow-[0_18px_45px_rgba(0,0,0,0.45),0_0_24px_rgba(184,150,90,0.14)]">
+            <a href="{{ route('home') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm transition-all {{ request()->routeIs('home') ? 'bg-gradient-to-r from-[#D9B675] to-[#B8965A] text-[#111110] font-bold shadow-[0_4px_16px_rgba(184,150,90,0.35)]' : 'font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                <span>Home</span>
+            </a>
+            <a href="{{ route('home') }}#about" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5 transition-all">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                <span>About</span>
+            </a>
+            <a href="{{ route('projects.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm transition-all {{ request()->routeIs('projects.*') ? 'bg-gradient-to-r from-[#D9B675] to-[#B8965A] text-[#111110] font-bold shadow-[0_4px_16px_rgba(184,150,90,0.35)]' : 'font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                <span>My Work</span>
+            </a>
+            <a href="{{ route('services') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm transition-all {{ request()->routeIs('services') ? 'bg-gradient-to-r from-[#D9B675] to-[#B8965A] text-[#111110] font-bold shadow-[0_4px_16px_rgba(184,150,90,0.35)]' : 'font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Services</span>
+            </a>
+            <a href="{{ route('skills') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm transition-all {{ request()->routeIs('skills') ? 'bg-gradient-to-r from-[#D9B675] to-[#B8965A] text-[#111110] font-bold shadow-[0_4px_16px_rgba(184,150,90,0.35)]' : 'font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                <span>Skills</span>
+            </a>
+            <a href="{{ route('contact.index') }}" class="flex items-center gap-3 px-4 py-2.5 rounded-2xl text-sm transition-all {{ request()->routeIs('contact.*') ? 'bg-gradient-to-r from-[#D9B675] to-[#B8965A] text-[#111110] font-bold shadow-[0_4px_16px_rgba(184,150,90,0.35)]' : 'font-semibold text-[#1A1A1A]/80 dark:text-white/80 hover:bg-[#1A1A1A]/5 dark:hover:bg-white/5' }}">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                <span>Contact</span>
+            </a>
         </div>
     </header>
 
