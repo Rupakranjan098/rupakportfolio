@@ -25,18 +25,21 @@ class TrackUniqueVisitor
                 $ua = substr((string) $request->userAgent(), 0, 255);
 
                 app()->terminating(function () use ($ip, $today, $path, $ua) {
-                    $location = $this->resolveLocation($ip);
+                    try {
+                        $location = $this->resolveLocation($ip);
 
-                    Visitor::firstOrCreate(
-                        ['ip_address' => $ip, 'visit_date' => $today],
-                        [
+                        Visitor::create([
+                            'ip_address' => $ip,
+                            'visit_date' => $today,
                             'country' => $location['country'],
                             'region' => $location['region'],
                             'city' => $location['city'],
                             'path' => $path,
                             'user_agent' => $ua,
-                        ]
-                    );
+                        ]);
+                    } catch (\Throwable) {
+                        // Ignore duplicate/race condition
+                    }
                 });
             }
         }

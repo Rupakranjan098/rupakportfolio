@@ -31,6 +31,7 @@ class PortfolioTest extends TestCase
     {
         $this->get('/')->assertStatus(200)->assertSee('Rupak');
         $this->get('/services')->assertStatus(200)->assertSee('UX/UI Design');
+        $this->get('/skills')->assertStatus(200)->assertSee('Laravel');
         $this->get('/projects')->assertStatus(200)->assertSee('Library Management System');
         $this->get('/projects/library-management-system')->assertStatus(200);
         $this->get('/contact')->assertStatus(200);
