@@ -4,7 +4,7 @@
 
 @section('content')
 {{-- HERO: Dark-glowing editorial + One developer. Two screens. --}}
-<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[calc(100vh-2rem)] flex items-center py-12">
+<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:min-h-[calc(100vh-2rem)] lg:flex lg:items-center lg:py-12">
     <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6 text-left">
             <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#B8965A]/10 text-[#B8965A] dark:bg-[#9A7B45]/20 dark:text-[#FFD43B] border border-[#B8965A]/25 text-xs font-extrabold uppercase tracking-wider mb-4">

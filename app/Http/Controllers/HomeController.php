@@ -18,6 +18,9 @@ class HomeController extends Controller
         $webProjects = Project::with('category')->where('type', 'web')->orderBy('sort_order')->get();
         $appProjects = Project::with('category')->where('type', 'app')->orderBy('sort_order')->get();
         $featuredProjects = Project::with('category')->where('is_featured', true)->orderBy('sort_order')->take(6)->get();
+        if ($featuredProjects->isEmpty()) {
+            $featuredProjects = Project::with('category')->orderBy('sort_order')->take(6)->get();
+        }
         $skills = Skill::orderBy('sort_order')->get();
         $reviews = Review::where('is_active', true)->orderBy('sort_order')->get();
 
