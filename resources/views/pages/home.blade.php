@@ -12,7 +12,7 @@
             </span>
             <p class="text-2xl sm:text-3xl font-medium text-[#1A1A1A]/80 dark:text-white/85">Hello, I'm</p>
 
-            <h1 class="mt-1 text-5xl sm:text-6xl font-extrabold tracking-tight leading-[1.05]">
+            <h1 class="mt-1 text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.05]">
                 <span class="text-[#1A1A1A] dark:text-white">Rupak </span>
                 <span class="text-[#B8965A] dark:text-[#9A7B45]">Ranjan</span>
             </h1>
