@@ -82,33 +82,33 @@
     </div>
 
     {{-- Mobile Top Bar --}}
-    <header class="lg:hidden sticky top-0 z-40 border-b border-[#1A1A1A]/10 dark:border-white/10 bg-[#FAF8F3]/90 dark:bg-[#111110]/90 backdrop-blur-md">
-        <div class="px-4 h-16 flex items-center justify-between">
-            <a href="{{ route('home') }}" class="flex items-center gap-2.5 font-extrabold text-lg">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#B8965A] text-white text-xs font-extrabold">RR</span>
-                <span>{{ $siteName }}</span>
+    <header class="lg:hidden sticky top-3 z-40 mx-3 sm:mx-6 mt-3">
+        <div class="px-3.5 h-14 rounded-full border border-[#1A1A1A]/15 dark:border-[#B8965A]/35 bg-[#FAF8F3]/90 dark:bg-[#141311]/90 backdrop-blur-xl shadow-[0_8px_30px_rgba(0,0,0,0.22),0_0_24px_rgba(184,150,90,0.16)] flex items-center justify-between">
+            <a href="{{ route('home') }}" class="flex items-center gap-2.5 min-w-0">
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#D9B675] to-[#9A7B45] text-[#111110] text-xs font-extrabold shadow-[0_0_14px_rgba(184,150,90,0.35)]">RR</span>
+                <span class="font-extrabold text-base tracking-tight truncate">{{ $siteName }}</span>
             </a>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 shrink-0">
                 <button id="theme-toggle-mobile" type="button" aria-label="Toggle dark mode"
-                    class="p-2 rounded-full border border-[#1A1A1A]/15 dark:border-white/15">
+                    class="h-9 w-9 rounded-full border border-[#1A1A1A]/15 dark:border-[#B8965A]/35 bg-white/60 dark:bg-white/5 flex items-center justify-center transition-colors">
                     <span class="dark:hidden">🌙</span>
                     <span class="hidden dark:inline">☀️</span>
                 </button>
                 <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false"
-                    class="p-2 rounded-lg border border-[#1A1A1A]/15 dark:border-white/15">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    class="h-9 w-9 rounded-full border border-[#1A1A1A]/15 dark:border-white/15 bg-white/60 dark:bg-white/5 flex items-center justify-center transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
                 </button>
             </div>
         </div>
-        <div id="mobile-menu" class="hidden border-t border-[#1A1A1A]/10 dark:border-white/10 px-4 py-4 space-y-2 bg-[#FAF8F3] dark:bg-[#111110]">
-            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-lg font-semibold {{ request()->routeIs('home') ? 'bg-[#B8965A] text-white' : '' }}">Home</a>
-            <a href="{{ route('home') }}#about" class="block px-3 py-2 rounded-lg font-semibold">About</a>
-            <a href="{{ route('projects.index') }}" class="block px-3 py-2 rounded-lg font-semibold {{ request()->routeIs('projects.*') ? 'bg-[#B8965A] text-white' : '' }}">My Work</a>
-            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-lg font-semibold {{ request()->routeIs('services') ? 'bg-[#B8965A] text-white' : '' }}">Services</a>
-            <a href="{{ route('skills') }}" class="block px-3 py-2 rounded-lg font-semibold {{ request()->routeIs('skills') ? 'bg-[#B8965A] text-white' : '' }}">Skills</a>
-            <a href="{{ route('contact.index') }}" class="block px-3 py-2 rounded-lg font-semibold {{ request()->routeIs('contact.*') ? 'bg-[#B8965A] text-white' : '' }}">Contact</a>
+        <div id="mobile-menu" class="hidden mt-2 rounded-2xl border border-[#1A1A1A]/10 dark:border-[#B8965A]/30 px-4 py-4 space-y-2 bg-[#FAF8F3]/95 dark:bg-[#141311]/95 backdrop-blur-xl shadow-2xl">
+            <a href="{{ route('home') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('home') ? 'bg-[#B8965A] text-white' : '' }}">Home</a>
+            <a href="{{ route('home') }}#about" class="block px-3 py-2 rounded-xl font-semibold">About</a>
+            <a href="{{ route('projects.index') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('projects.*') ? 'bg-[#B8965A] text-white' : '' }}">My Work</a>
+            <a href="{{ route('services') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('services') ? 'bg-[#B8965A] text-white' : '' }}">Services</a>
+            <a href="{{ route('skills') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('skills') ? 'bg-[#B8965A] text-white' : '' }}">Skills</a>
+            <a href="{{ route('contact.index') }}" class="block px-3 py-2 rounded-xl font-semibold {{ request()->routeIs('contact.*') ? 'bg-[#B8965A] text-white' : '' }}">Contact</a>
         </div>
     </header>
 
