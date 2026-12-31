@@ -30,24 +30,26 @@
             </p>
 
             {{-- Web / App Screen Toggle --}}
-            <div class="mt-7 inline-flex items-center p-1 rounded-full bg-white/80 dark:bg-[#1A1917] border border-[#1A1A1A]/15 dark:border-[#B8965A]/40" role="group" aria-label="Switch device preview between Web and App">
-                <button type="button" data-screen-toggle="web" aria-pressed="true"
-                    class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#B8965A] text-white shadow-sm transition-colors cursor-pointer">
-                    Web Screen
-                </button>
-                <button type="button" data-screen-toggle="app" aria-pressed="false"
-                    class="px-4 py-2 rounded-full text-xs font-extrabold text-[#1A1A1A] dark:text-white/80 transition-colors cursor-pointer">
-                    App Screen
-                </button>
+            <div class="mt-7 flex justify-center lg:justify-start">
+                <div class="inline-flex items-center p-1 rounded-full bg-white/80 dark:bg-[#1A1917] border border-[#1A1A1A]/15 dark:border-[#B8965A]/40" role="group" aria-label="Switch device preview between Web and App">
+                    <button type="button" data-screen-toggle="web" aria-pressed="true"
+                        class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#B8965A] text-white shadow-sm transition-colors cursor-pointer">
+                        Web Screen
+                    </button>
+                    <button type="button" data-screen-toggle="app" aria-pressed="false"
+                        class="px-4 py-2 rounded-full text-xs font-extrabold text-[#1A1A1A] dark:text-white/80 transition-colors cursor-pointer">
+                        App Screen
+                    </button>
+                </div>
             </div>
 
-            <div class="mt-11 flex flex-wrap items-center gap-4">
+            <div class="mt-6 sm:mt-10 flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4">
                 <a href="{{ route('contact.index') }}"
-                   class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-gradient-to-r from-[#B8965A] to-[#9A7B45] text-white font-extrabold shadow-[0_6px_24px_rgba(184,150,90,0.4)] hover:opacity-95 transition-opacity">
+                   class="inline-flex items-center gap-2 px-5 py-3 sm:px-7 sm:py-3.5 rounded-full bg-gradient-to-r from-[#B8965A] to-[#9A7B45] text-white text-xs sm:text-sm font-extrabold shadow-[0_6px_24px_rgba(184,150,90,0.4)] hover:opacity-95 transition-opacity">
                     Let's Work Together <span>&rarr;</span>
                 </a>
                 <a href="{{ route('projects.index') }}"
-                   class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white/80 dark:bg-[#1A1917] border border-[#1A1A1A]/15 dark:border-white/15 text-sm font-extrabold text-[#1A1A1A] dark:text-white hover:border-[#B8965A] dark:hover:border-[#9A7B45] transition-colors">
+                   class="inline-flex items-center gap-2 px-5 py-3 sm:px-6 sm:py-3.5 rounded-full bg-white/80 dark:bg-[#1A1917] border border-[#1A1A1A]/15 dark:border-white/15 text-xs sm:text-sm font-extrabold text-[#1A1A1A] dark:text-white hover:border-[#B8965A] dark:hover:border-[#9A7B45] transition-colors">
                     View Projects <span>&rarr;</span>
                 </a>
             </div>
